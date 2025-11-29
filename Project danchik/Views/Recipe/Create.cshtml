@@ -1,0 +1,26 @@
+﻿@model Project_danchik.Models.ViewModels.RecipeEditCreateViewModel
+
+<h2>share THE recipe</h2>
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Name of the dish</label>
+        <input asp-for="DishName" class="form-control" />
+    </div>
+    <div>
+        <label>Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <div>
+        <label>Ingredients (one per line)</label>
+        <textarea asp-for="Ingredients" class="form-control"></textarea>
+    </div>
+    <div>
+        <label>Cooking Instructions</label>
+        <textarea asp-for="Instructions" class="form-control"></textarea>
+    </div>
+    <div>
+        <label>Upload Image</label>
+        <input asp-for="ImageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.gif" />
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Publish Recipe</button>
+</form>

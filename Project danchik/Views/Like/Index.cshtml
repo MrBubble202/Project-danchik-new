@@ -1,0 +1,31 @@
+﻿@model List<Project_danchik.Models.RecipeModel>
+
+<h2>Liked Recipes</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <p>You haven't liked any recipes yet.</p>
+    <a asp-action="Index" asp-controller="Recipe">Find Recipes you might like</a>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        @foreach (var Recipe in Model)
+        {
+            <div class="col" style="margin-bottom:30px">
+                <div class="card h-100" style="margin-bottom:10px">
+                    <div class="card-body">
+                        <h5 class="card-title">@Recipe.DishName</h5>
+                        <p class="card-text">@Recipe.Description</p>
+                        <p class="card-text">@Recipe.Ingredients</p>
+                        <p class="card-text">@Recipe.Instructions</p>
+                    </div>
+                </div>
+                <form asp-action="UnlikeRecipe" asp-controller="Like" method="post" class="mb-0">
+                    <input type="hidden" name="RecipeId" value="@Recipe.Id"/>
+                    <button type="submit">Delete from saved Recipes</button>
+                </form>
+            </div>
+        }
+    </div>
+}

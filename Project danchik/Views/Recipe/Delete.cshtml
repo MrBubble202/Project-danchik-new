@@ -1,0 +1,11 @@
+﻿@model Project_danchik.Models.RecipeModel
+
+<div>
+    <h2>Remove Recipe</h2>
+    <p>@Model.DishName</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-primary">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

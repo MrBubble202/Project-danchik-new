@@ -1,0 +1,17 @@
+﻿@using Project_danchik.Controllers;
+@{
+	ViewData["Title"] = "Home Page";
+	var IsAuthenticated = User.Identity.IsAuthenticated;
+}
+<h1 class="display-4">Welcome</h1>
+<div class="d-flex justify-content-center gap-3 flex-wrap">
+    @if (!IsAuthenticated)
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg">Login</a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg">Sign Up</a>
+    }
+    else
+    {
+        <p class="text-success">You're logged in as <strong>@User.Identity.Name</strong></p>
+    }
+</div>

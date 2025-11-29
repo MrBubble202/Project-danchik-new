@@ -1,0 +1,28 @@
+﻿@model Project_danchik.Models.ViewModels.RecipeDetailsViewModel
+
+<h2>@Model.Recipe.DishName</h2>
+<p><strong>Description:</strong> @Model.Recipe.Description</p>
+<p><strong>Needed Ingredients:</strong> @Model.Recipe.Ingredients</p>
+<p><strong>Cooking instructions:</strong> @Model.Recipe.Instructions</p>
+<p>
+    <strong>Image:</strong> <br /> @if(!string.IsNullOrEmpty(Model.Recipe.ImagePath)){
+    <img src="@Model.Recipe.ImagePath" alt="Recipe Image" class="img-fluid rounded mb-3" />
+        }
+</p>
+<p><strong>Created by:</strong> @Model.Recipe.User.UserName @Model.Recipe.CreatedDate.ToString("g")</p>
+<p><strong>Uploaded on</strong> @Model.Recipe.CreatedDate.ToString("g")</p>
+<p>Likes: @Model.LikeCount</p>
+@if (Model.IsLikedByCurrentUser)
+{
+    <form action="/Like/UnlikeRecipe" method="post">
+        <input type="hidden" name="RecipeId" value="@Model.Recipe.Id" />
+        <button type="submit" class="btn btn-sm btn-danger">Unlike</button>
+    </form>
+}
+else
+{
+    <form action="/Like/LikeRecipe" method="post">
+        <input type="hidden" name="RecipeId" value="@Model.Recipe.Id" />
+        <button type="submit" class="btn btn-sm btn-danger">Like</button>
+    </form>
+}

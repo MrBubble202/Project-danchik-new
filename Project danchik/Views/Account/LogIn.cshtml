@@ -1,0 +1,15 @@
+﻿@*
+*@
+@model Project_danchik.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+<h2 class="text-center">@ViewData["Title"]</h2>
+<form asp-controller="Account" asp-action="Login" method="post">
+    <label>Email</label>
+`   <input asp-for="Email" class="form-control" />
+    <label>Password</label>
+    <input asp-for="Password" type="password" class="form-control" />
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>
+
